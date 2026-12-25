@@ -1,0 +1,14 @@
+# Aliseu BLE — Project Rules
+
+Este é um projeto Python para controle local de ventiladores de teto **Aliseu** via **Bluetooth Low Energy (BLE)**, com integração para **Home Assistant** (`custom_components/aliseu_ble/`) e **CLI standalone** (`aliseu_cli/`).
+
+## Regras de desenvolvimento
+
+- Mantenha a lógica BLE compartilhada em `custom_components/aliseu_ble/protocol.py` sem imports obrigatórios de `homeassistant`, permitindo uso pela CLI standalone.
+- Considere sempre que o `local_name` anunciado pelos ventiladores Aliseu pode conter byte nulo (`\x00`), como `ALISEU\x00`:
+  - `manifest.json` deve usar matchers `ALISEU*`, `Aliseu*`, `aliseu*`.
+  - Normalizações de nome devem remover `\x00` antes de comparar.
+- Preserve o comportamento de conexão sob demanda com *idle disconnect* (8 s) — cada ventilador aceita apenas 1 conexão BLE por vez.
+- Mantenha `strings.json`, `translations/pt-BR.json` e `translations/en.json` sincronizados ao editar textos do config flow ou entidades.
+- Sempre valide sintaxe (`python3 -m py_compile`) após alterações em arquivos Python.
+- Não versione `.venv/`, `*.egg-info/`, `__pycache__/` ou arquivos temporários.

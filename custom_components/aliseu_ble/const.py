@@ -1,0 +1,25 @@
+"""Constants for the Aliseu BLE integration."""
+
+from __future__ import annotations
+
+DOMAIN = "aliseu_ble"
+
+CONF_ADDRESS = "address"
+CONF_NAME = "name"
+
+# New BLE module (default in official app v2.2.2)
+SERVICE_UUID_NEW = "00001000-0000-1000-8000-00805f9b34fb"
+CHAR_UUID_NEW = "00001001-0000-1000-8000-00805f9b34fb"
+
+# Legacy HM-10 / CC2541 BLE UART module
+SERVICE_UUID_LEGACY = "0000ffe0-0000-1000-8000-00805f9b34fb"
+CHAR_UUID_LEGACY = "0000ffe1-0000-1000-8000-00805f9b34fb"
+
+DEFAULT_IDLE_TIMEOUT = 8.0
+DEFAULT_CONNECT_TIMEOUT = 10.0
+DEFAULT_SCAN_TIMEOUT = 5.0
+DEFAULT_COOLDOWN = 0.5
+REVERSE_COOLDOWN = 4.0
+
+MANUFACTURER = "Aliseu"
+MODEL = "Ventilador BLE"

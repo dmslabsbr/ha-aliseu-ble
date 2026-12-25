@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aliseu-ble"
+version = "1.1.0"
+description = "Controle BLE para ventiladores de teto Aliseu (Home Assistant Marketplace + CLI standalone)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "bleak>=0.22.0",
+]
+
+[project.scripts]
+aliseu-cli = "aliseu_cli.cli:main"
+
+[tool.setuptools]
+packages = ["aliseu_cli", "custom_components.aliseu_ble"]

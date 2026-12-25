@@ -1,0 +1,55 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Configurar Ventilador Aliseu",
+        "description": "Deseja adicionar o ventilador Aliseu ({address})?",
+        "data": {
+          "name": "Nome amigável"
+        }
+      },
+      "user": {
+        "title": "Adicionar Ventilador Aliseu",
+        "description": "Selecione um ventilador Aliseu descoberto via Bluetooth ou escolha inserção manual.",
+        "data": {
+          "address": "Ventilador",
+          "name": "Nome amigável (opcional)"
+        }
+      },
+      "manual": {
+        "title": "Adicionar Ventilador Aliseu (Manual)",
+        "description": "Informe o endereço MAC Bluetooth do ventilador Aliseu (ex.: AA:BB:CC:DD:EE:FF).",
+        "data": {
+          "address": "Endereço MAC Bluetooth",
+          "name": "Nome amigável (opcional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_mac": "Endereço MAC inválido. Use o formato AA:BB:CC:DD:EE:FF."
+    },
+    "abort": {
+      "already_configured": "Este ventilador Aliseu já está configurado."
+    }
+  },
+  "entity": {
+    "button": {
+      "light": {
+        "name": "Luz"
+      },
+      "fan": {
+        "name": "Ventilador"
+      },
+      "speed": {
+        "name": "Velocidade"
+      },
+      "reverse": {
+        "name": "Reversão"
+      },
+      "timer": {
+        "name": "Timer"
+      }
+    }
+  }
+}

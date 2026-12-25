@@ -1,0 +1,55 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Set up Aliseu Fan",
+        "description": "Do you want to add the Aliseu fan ({address})?",
+        "data": {
+          "name": "Friendly name"
+        }
+      },
+      "user": {
+        "title": "Add Aliseu Fan",
+        "description": "Select a discovered Aliseu BLE fan or choose manual MAC entry.",
+        "data": {
+          "address": "Fan",
+          "name": "Friendly name (optional)"
+        }
+      },
+      "manual": {
+        "title": "Add Aliseu Fan (Manual)",
+        "description": "Enter the Bluetooth MAC address of the Aliseu fan (e.g. AA:BB:CC:DD:EE:FF).",
+        "data": {
+          "address": "Bluetooth MAC address",
+          "name": "Friendly name (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_mac": "Invalid MAC address. Use format AA:BB:CC:DD:EE:FF."
+    },
+    "abort": {
+      "already_configured": "This Aliseu fan is already configured."
+    }
+  },
+  "entity": {
+    "button": {
+      "light": {
+        "name": "Light"
+      },
+      "fan": {
+        "name": "Fan"
+      },
+      "speed": {
+        "name": "Speed"
+      },
+      "reverse": {
+        "name": "Reverse"
+      },
+      "timer": {
+        "name": "Timer"
+      }
+    }
+  }
+}
