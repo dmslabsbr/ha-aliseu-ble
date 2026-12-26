@@ -86,6 +86,10 @@ Compatível com **adaptadores Bluetooth locais** e **ESPHome Bluetooth Proxy (`a
 
 A integração já registra automaticamente o card **`Aliseu BLE`** (`custom:aliseu-ble-card`) no frontend do Home Assistant — **sem precisar instalar um segundo plugin nem cadastrar recursos Lovelace manualmente**.
 
+<p align="center">
+  <img alt="Card personalizado Aliseu BLE no Home Assistant" src="docs/aliseu-ble-card.jpg" width="820">
+</p>
+
 ### Como adicionar
 1. No seu Dashboard, clique em **Editar painel → Adicionar cartão**.
 2. Procure por **Aliseu BLE** e escolha o ventilador no editor visual.
