@@ -13,14 +13,14 @@ Controle seus ventiladores de teto **Aliseu** diretamente via **Bluetooth Low En
 Compatível com **adaptadores Bluetooth locais** e **ESPHome Bluetooth Proxy (`active: true`)**, este projeto oferece descoberta automática, suporte às duas revisões de módulo BLE da Aliseu e desconexão inteligente para manter sua rede BLE sempre livre.
 
 <p align="center">
-  <img alt="Home Assistant" src="https://img.shields.io/badge/Home%20Assistant-2024.6+-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white">
+  <img alt="Home Assistant" src="https://img.shields.io/badge/Home%20Assistant-2024.7+-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white">
   <img alt="Bluetooth Low Energy" src="https://img.shields.io/badge/Bluetooth-BLE%20%2F%20GATT-0082FC?style=for-the-badge&logo=bluetooth&logoColor=white">
   <img alt="ESPHome Proxy" src="https://img.shields.io/badge/ESPHome-Proxy%20Active-000000?style=for-the-badge&logo=esphome&logoColor=white">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white">
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-0284C7?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.2.0-0284C7?style=flat-square">
   <img alt="IoT Class" src="https://img.shields.io/badge/IoT%20class-local%20push-10B981?style=flat-square">
   <img alt="Status" src="https://img.shields.io/badge/status-ativo-22C55E?style=flat-square">
   <img alt="HACS" src="https://img.shields.io/badge/HACS-custom%20repo-orange?style=flat-square">
@@ -39,6 +39,7 @@ Compatível com **adaptadores Bluetooth locais** e **ESPHome Bluetooth Proxy (`a
 
 - [✨ Recursos](#-recursos)
 - [🎛️ Botões e Comandos](#️-botões-e-comandos)
+- [🃏 Card Personalizado (Dashboard)](#-card-personalizado-dashboard)
 - [🛠️ Tecnologias e Pré-requisitos](#️-tecnologias-e-pré-requisitos)
 - [📦 Instalação no Home Assistant](#-instalação-no-home-assistant)
 - [📡 Configuração do ESPHome Bluetooth Proxy](#-configuração-do-esphome-bluetooth-proxy)
@@ -60,6 +61,7 @@ Compatível com **adaptadores Bluetooth locais** e **ESPHome Bluetooth Proxy (`a
   - Módulo novo: Service `1000` / Characteristic `1001`
   - Módulo legado (HM-10): Service `ffe0` / Characteristic `ffe1`
 - [x] **5 botões (*stateless*) por ventilador** no Home Assistant.
+- [x] **Card personalizado integrado (`custom:aliseu-ble-card`)** — registrado automaticamente no Dashboard, com editor visual, modo **Controle Remoto** ou **Compacto** e contador de cooldown de 4 s na Reversão.
 - [x] **Conexão sob demanda com *idle disconnect* (8 s)** — não trava o único slot BLE do ventilador nem os slots ativos do ESPHome Bluetooth Proxy.
 - [x] **CLI standalone** em Python para descobrir, gerenciar apelidos e controlar pelo terminal.
 - [x] **Traduções nativas** em Português (`pt-BR`) e Inglês (`en`) + ícones nativos para tema claro e escuro (`brand/`).
@@ -80,9 +82,29 @@ Compatível com **adaptadores Bluetooth locais** e **ESPHome Bluetooth Proxy (`a
 
 ---
 
+## 🃏 Card Personalizado (Dashboard)
+
+A integração já registra automaticamente o card **`Aliseu BLE`** (`custom:aliseu-ble-card`) no frontend do Home Assistant — **sem precisar instalar um segundo plugin nem cadastrar recursos Lovelace manualmente**.
+
+### Como adicionar
+1. No seu Dashboard, clique em **Editar painel → Adicionar cartão**.
+2. Procure por **Aliseu BLE** e escolha o ventilador no editor visual.
+3. Escolha o estilo preferido: **Controle Remoto** (2 botões principais + 3 secundários) ou **Compacto** (1 linha com os 5 botões).
+
+### Exemplo em YAML (opcional)
+
+```yaml
+type: custom:aliseu-ble-card
+title: Ventilador do Quarto
+layout: remote        # remote | compact
+show_header: true
+```
+
+---
+
 ## 🛠️ Tecnologias e Pré-requisitos
 
-- **[Home Assistant](https://www.home-assistant.io/)** `2024.6.0` ou superior (recomendado `2026.3+` para exibição nativa dos ícones locais em `brand/` e `2026.11+` para o Marketplace nativo).
+- **[Home Assistant](https://www.home-assistant.io/)** `2024.7.0` ou superior (recomendado `2026.3+` para exibição nativa dos ícones locais em `brand/` e `2026.11+` para o Marketplace nativo).
 - Adaptador Bluetooth compatível com Home Assistant **ou** **[ESPHome](https://esphome.io/) Bluetooth Proxy** com `active: true`.
 - **[Python](https://www.python.org/)** `3.11+` e **[Bleak](https://github.com/hbldh/bleak)** `>= 0.22.0` (para a CLI standalone).
 

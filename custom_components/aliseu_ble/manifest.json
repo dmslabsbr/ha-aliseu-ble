@@ -4,7 +4,9 @@
   "codeowners": [],
   "config_flow": true,
   "dependencies": [
-    "bluetooth_adapters"
+    "bluetooth_adapters",
+    "frontend",
+    "http"
   ],
   "documentation": "https://github.com/dmslabsbr/ha-aliseu-ble",
   "iot_class": "local_push",
@@ -12,7 +14,7 @@
   "requirements": [
     "bleak-retry-connector>=3.4.0"
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "bluetooth": [
     {
       "local_name": "ALISEU*"

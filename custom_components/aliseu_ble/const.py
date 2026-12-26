@@ -23,3 +23,7 @@ REVERSE_COOLDOWN = 4.0
 
 MANUFACTURER = "Aliseu"
 MODEL = "Ventilador BLE"
+
+CARD_VERSION = "1.2.0"
+CARD_URL_BASE = f"/{DOMAIN}/www"
+CARD_FILENAME = "aliseu-ble-card.js"
